@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Uploaded Photo</title>
+    <style>
+      body {
+        text-align: center;
+        font-family: Arial;
+        margin-top: 50px;
+      }
+      img {
+        width: 300px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+      h1 {
+        color: #ff0066;
+        transition: 0.5s;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Latest Uploaded Photo</h2>
+
+    {% if photo %}
+    <img src="{{ photo.image.url }}" alt="Uploaded Image" />
+    <h1 id="giftText">🎁 Gift</h1>
+    {% else %}
+    <p>No photo uploaded yet!</p>
+    {% endif %}
+
+    <script>
+      // After 1 minute, change the text
+      setTimeout(() => {
+        const giftText = document.getElementById("giftText");
+        if (giftText) {
+          giftText.textContent = "🎉 Gift Open!";
+          giftText.style.color = "green";
+          giftText.style.transform = "scale(1.3)";
+        }
+      }, 60000);
+    </script>
+  </body>
+</html>
